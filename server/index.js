@@ -148,15 +148,18 @@ db.exec(`
   );
 `);
 
-// Ensure default Admin account exists on first boot
-const adminExists = db.prepare(`SELECT id FROM users WHERE role = 'admin' LIMIT 1`).get();
+// Ensure Admin account exists & sync password when ADMIN_PASSWORD env var is set in Coolify
+const envAdminPass = String(process.env.ADMIN_PASSWORD || '').trim();
+const adminExists = db.prepare(`SELECT id FROM users WHERE username = 'admin' LIMIT 1`).get();
 if (!adminExists) {
-  const initialAdminPass = process.env.ADMIN_PASSWORD || '123';
   db.prepare(`
     INSERT INTO users (id, username, password_hash, role, full_name, specialty)
     VALUES (?, ?, ?, 'admin', ?, ?)
-  `).run('u-admin', 'admin', hashPassword(initialAdminPass), 'Admin KinetiClass', 'Pengelola Pusat');
+  `).run('u-admin', 'admin', hashPassword(envAdminPass || '123'), 'Admin KinetiClass', 'Pengelola Pusat');
   console.log('[DB] Initial Admin account created (username: admin)');
+} else if (envAdminPass) {
+  db.prepare(`UPDATE users SET password_hash = ? WHERE username = 'admin'`).run(hashPassword(envAdminPass));
+  console.log('[DB] Admin password synced from ADMIN_PASSWORD environment variable');
 }
 
 function formatIndonesianDate(isoDate) {
