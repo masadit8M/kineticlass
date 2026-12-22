@@ -1,0 +1,16 @@
+{
+  "name": "KinetiClass — Kurikulum & Report Orang Tua",
+  "short_name": "KinetiClass",
+  "description": "Mini App Kurikulum 32 Gerakan Kinetik, Manajemen Sesi Pengajar & Dashboard Perkembangan Anak",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF8EE",
+  "theme_color": "#1D9A8E",
+  "icons": [
+    {
+      "src": "/gifs/kc-09.gif",
+      "sizes": "480x480",
+      "type": "image/gif"
+    }
+  ]
+}

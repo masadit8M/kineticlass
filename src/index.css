@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    background-color: #FDF8EE;
+    color: #4A3428;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+.kc-card {
+  background: #FFFFFF;
+  border: 2.5px solid #4A3428;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgba(74, 52, 40, 0.12);
+}
+
+.kc-card-soft {
+  background: #FFFFFF;
+  border: 2px solid #E8DCC7;
+  border-radius: 18px;
+}
+
+.kc-btn-primary {
+  background: #1D9A8E;
+  color: #FFFFFF;
+  border: 2.5px solid #4A3428;
+  box-shadow: 0 3px 0 #4A3428;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.kc-btn-primary:hover {
+  background: #17857B;
+}
+.kc-btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #4A3428;
+}
+
+.kc-btn-orange {
+  background: #F47B38;
+  color: #FFFFFF;
+  border: 2.5px solid #4A3428;
+  box-shadow: 0 3px 0 #4A3428;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.kc-btn-orange:hover {
+  background: #E26925;
+}
+.kc-btn-orange:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #4A3428;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .kc-card {
+    box-shadow: none !important;
+    border-color: #C9BBA3 !important;
+  }
+}
