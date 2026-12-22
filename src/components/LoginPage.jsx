@@ -134,8 +134,7 @@ export default function LoginPage() {
               <ShieldCheck className="w-4 h-4 text-[#1D9A8E]" /> Info Akses Cloud KinetiClass
             </p>
             <p className="text-xs text-[#745D4F] leading-relaxed">
-              • <strong>Orang Tua &amp; Pengajar:</strong> gunakan username &amp; password yang dibuat oleh Admin KinetiClass.<br />
-              • <strong>Login Admin Awal:</strong> username <code className="font-bold bg-white px-1.5 py-0.5 rounded border">admin</code> • password <code className="font-bold bg-white px-1.5 py-0.5 rounded border">123</code> *(bisa langsung diubah dari Dashboard Admin)*.
+              Gunakan <strong>username &amp; password</strong> yang diberikan oleh Admin KinetiClass untuk mengakses Dashboard Pengajar atau Dashboard Orang Tua.
             </p>
           </div>
         </div>
